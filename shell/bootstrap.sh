@@ -72,7 +72,7 @@ install_mas_apps
 install_switchbot_screen_saver
 authenticate_github
 
-# Agent Skillsを公式配布元から取得し、各Agentへリンク
+# 外部配布元とリポジトリ内の自作Agent Skillsを同期し、各Agentへリンク
 zsh "$REPO_ROOT/shell/update-skills.sh" --sync
 
 # Claude CodeのユーザースコープMCPは ~/.claude.json に保存されるためCLIで登録

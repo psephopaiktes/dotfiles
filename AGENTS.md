@@ -1,9 +1,9 @@
 # AI向け作業ルール
 
-- `README.md` はリポジトリ所有者が読むためのファイルです。明示的に依頼されない限り編集しないでください。
-- レビュー・整合性確認・実装の依頼は、`README.md` 自体の編集許可を含みません。ユーザーが `README.md` の編集を明示した場合だけ編集してください。
-- 作業中に `README.md` の修正が必要だと判断した場合は、編集せずに必要な変更内容を示してユーザーへ確認してください。
-- AI向けの運用メモは `README.md` ではなく、この `AGENTS.md` に記載してください。
+- `README.md` と `doc/app-setting.md` は、リポジトリ所有者が読むための人間向けドキュメントです。ユーザーが対象ファイルの編集を明示的に依頼するか、具体的な変更内容を許可した場合だけ編集してください。
+- レビュー・整合性確認・実装の依頼は、これらのドキュメント自体の編集許可を含みません。
+- 作業中にこれらのドキュメントの修正が必要だと判断した場合は、編集せずに必要な変更内容を示し、事前にユーザーの許可を取ってください。
+- AI向けの運用メモは、これらのドキュメントではなく、この `AGENTS.md` に記載してください。
 - リポジトリ内のURL・ドメイン・個人用メモ・社内情報は、ファイルを問わずリポジトリ所有者が公開を許容しています。機密情報として削除・置換しません。新規の認証トークン・秘密鍵はこの許容に含みません。
 
 ## 実装方針
@@ -35,12 +35,15 @@
 
 ## Agent Skillsの管理
 
-- 配布元はルートの `agent-skills.tsv` を正本とし、SKILL実体はリポジトリへ保存しません。
-- `shell/sync-skills.sh` が公式配布元の最新版を `~/.local/agent-skills` へ取得します。
+- 外部SKILLの配布元はルートの `agent-skills.tsv` を正本とし、取得したSKILL実体はリポジトリへ保存しません。
+- 自作SKILLは `agent-skills/<skill-name>/SKILL.md` を正本としてリポジトリで管理します。ディレクトリ名とfrontmatterの `name` を一致させてください。
+- Figma Agentと共有するSKILLは単一の `SKILL.md` にまとめます。Figma側には同じファイルを手動登録し、変更時も更新します。
+- `shell/sync-skills.sh` が外部SKILLの最新版と `agent-skills/` 直下の自作SKILLを `~/.local/agent-skills` へ同期します。両者で名前が重複した場合は上書きせず停止します。
 - Codex・Claude Codeにはルートごとではなく、各SKILLへのシンボリックリンクを作成します。
 - 更新確認には `mise run skills:check`、更新には `mise run skills:update` を使用します。
 - SkillsまたはAI設定を扱う作業では、`~/.cache/dotfiles/skills-last-check`が7日以上前なら、作業開始時に一度だけ`mise run skills:check`を実行してください。確認だけ行い、ユーザーの依頼なしに更新はしません。
-- 常設対象は `agent-skills.tsv` に個別指定した19件です。リポジトリ単位の全件導入はしません。
+- 外部SKILLの常設対象は `agent-skills.tsv` に個別指定した19件です。外部リポジトリ単位の全件導入はしません。
+- 新しいMacでは既存のbootstrapで自作SKILLも導入します。自作SKILL追加時に、現在のMacへの適用や移行処理は不要です。
 - 基本7件は Modern Web Guidance、Remotion、OpenAI Security、Playwright、Android CLI、Cloudflare、Chrome DevToolsです。
 - Figmaは公式16件のうち `figma-code-connect`、`figma-generate-diagram`、`figma-use-figjam`、`figma-use-slides` を除く12件を常設します。
 - `playwright-cli` SKILLが使用するCLI本体は `.bin/.config/mise/conf.d/10-tools.toml` の `npm:@playwright/cli` で管理します。

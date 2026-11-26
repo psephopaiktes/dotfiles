@@ -1,11 +1,12 @@
 #!/bin/zsh
-# 公式配布元からAgent Skillsの最新版を取得し、各AgentへSKILL単位でリンクする
+# 外部配布元とリポジトリ内の自作Agent Skillsを集め、各AgentへSKILL単位でリンクする
 
 set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd -P)"
 REPO_ROOT="$(cd "$SCRIPT_DIR/.." && pwd -P)"
 MANIFEST="${AGENT_SKILLS_MANIFEST:-$REPO_ROOT/agent-skills.tsv}"
+LOCAL_SKILLS_DIR="$REPO_ROOT/agent-skills"
 DEFAULT_SKILLS_HOME="$HOME/.local/agent-skills"
 SKILLS_HOME="${AGENT_SKILLS_HOME:-$DEFAULT_SKILLS_HOME}"
 AGENT_CONFIG_HOME="${AGENT_CONFIG_HOME:-$HOME}"
@@ -121,6 +122,23 @@ if [[ -d "$staging_dir/.curated" ]]; then
   rmdir "$staging_dir/.curated"
 fi
 
+# 自作SKILLも同じ保存先へ同期する。外部SKILLと同名の場合は上書きしない。
+if [[ -d "$LOCAL_SKILLS_DIR" ]]; then
+  echo "...load local Agent Skills"
+  while IFS= read -r -d '' source; do
+    if [[ ! -f "$source/SKILL.md" ]]; then
+      echo "Local Agent Skill is missing SKILL.md: $source" >&2
+      exit 1
+    fi
+    target="$staging_dir/${source:t}"
+    if [[ -e "$target" || -L "$target" ]]; then
+      echo "Duplicate Agent Skill: ${source:t}" >&2
+      exit 1
+    fi
+    cp -R "$source" "$target"
+  done < <(find "$LOCAL_SKILLS_DIR" -mindepth 1 -maxdepth 1 -type d -print0)
+fi
+
 # gh skillで保持されない実行権限をshebangから復元する
 while IFS= read -r -d '' file; do
   first_line="$(head -n 1 "$file" 2>/dev/null || true)"
@@ -131,7 +149,7 @@ done < <(find "$staging_dir" -type f -print0)
 
 skill_count="$(find "$staging_dir" -mindepth 1 -maxdepth 1 -type d | wc -l | tr -d ' ')"
 if (( skill_count == 0 )); then
-  echo "No Agent Skills were downloaded" >&2
+  echo "No Agent Skills found" >&2
   exit 1
 fi
 
