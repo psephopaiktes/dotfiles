@@ -1,5 +1,6 @@
 # GitHub repository	selector	options
 # 常設するSKILLだけを個別指定する。リポジトリ全件指定は使用しない。
+# optionsは `allow-hidden` または `pin=<ref>` を指定する。
 GoogleChrome/modern-web-guidance	modern-web-guidance
 remotion-dev/skills	remotion-best-practices
 openai/skills	skills/.curated/security-best-practices	allow-hidden
@@ -7,6 +8,7 @@ microsoft/playwright	playwright-cli
 android/skills	devtools/android-cli/SKILL.md
 cloudflare/skills	cloudflare
 ChromeDevTools/chrome-devtools-mcp	chrome-devtools
+kajisho5/ffmpeg-skill	ffmpeg-skill/SKILL.md	pin=plugin
 figma/mcp-server-guide	figma-code-workflows
 figma/mcp-server-guide	figma-create-new-file
 figma/mcp-server-guide	figma-design-to-code

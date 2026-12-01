@@ -42,9 +42,9 @@
 - Codex・Claude Codeにはルートごとではなく、各SKILLへのシンボリックリンクを作成します。
 - 更新確認には `mise run skills:check`、更新には `mise run skills:update` を使用します。
 - SkillsまたはAI設定を扱う作業では、`~/.cache/dotfiles/skills-last-check`が7日以上前なら、作業開始時に一度だけ`mise run skills:check`を実行してください。確認だけ行い、ユーザーの依頼なしに更新はしません。
-- 外部SKILLの常設対象は `agent-skills.tsv` に個別指定した19件です。外部リポジトリ単位の全件導入はしません。
+- 外部SKILLの常設対象は `agent-skills.tsv` に個別指定した20件です。外部リポジトリ単位の全件導入はしません。
 - 新しいMacでは既存のbootstrapで自作SKILLも導入します。自作SKILL追加時に、現在のMacへの適用や移行処理は不要です。
-- 基本7件は Modern Web Guidance、Remotion、OpenAI Security、Playwright、Android CLI、Cloudflare、Chrome DevToolsです。
+- 基本8件は Modern Web Guidance、Remotion、OpenAI Security、Playwright、Android CLI、Cloudflare、Chrome DevTools、FFmpeg Skillです。
 - Figmaは公式16件のうち `figma-code-connect`、`figma-generate-diagram`、`figma-use-figjam`、`figma-use-slides` を除く12件を常設します。
 - `playwright-cli` SKILLが使用するCLI本体は `.bin/.config/mise/conf.d/10-tools.toml` の `npm:@playwright/cli` で管理します。
 - Chrome DevToolsのCLI本体はmise、MCP設定は各Agentの設定ファイルと `shell/bootstrap.sh` で管理します。

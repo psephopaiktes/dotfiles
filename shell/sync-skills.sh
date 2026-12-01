@@ -98,9 +98,24 @@ while IFS=$'\t' read -r repository selector skill_options; do
   fi
 
   install_options=()
-  if [[ "$skill_options" == "allow-hidden" ]]; then
-    install_options+=(--allow-hidden-dirs)
-  fi
+  case "$skill_options" in
+    "") ;;
+    allow-hidden)
+      install_options+=(--allow-hidden-dirs)
+      ;;
+    pin=*)
+      skill_pin="${skill_options#pin=}"
+      if [[ -z "$skill_pin" ]]; then
+        echo "Empty Agent Skill pin: $repository $selector" >&2
+        exit 1
+      fi
+      install_options+=(--pin "$skill_pin")
+      ;;
+    *)
+      echo "Unsupported Agent Skill options: $repository $skill_options" >&2
+      exit 1
+      ;;
+  esac
 
   if ! gh skill install "$repository" "$selector" --dir "$staging_dir" --force "${install_options[@]}" >> "$install_log" 2>&1; then
     cat "$install_log" >&2
