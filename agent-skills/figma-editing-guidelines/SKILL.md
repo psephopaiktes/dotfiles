@@ -102,6 +102,16 @@ description: FigmaのDesignファイルを作成・編集するときに、既�
 - 既存のPage・Sectionの分類や配置規則に従い、依頼に必要な範囲で整理すること。
 - 作業中に作成した不要なレイヤーや仮の要素は、完了前に削除すること。
 
+## Figmaプロトタイプ
+
+- Figmaプロトタイプを作成時、無駄な接続や重複する接続を避けるため、まずはComponent側にPrototypeを設定できないか検討すること
+  - 例: タブやドロワーなどのGlobal Navigationの画面遷移は各インスタンス側ではなく、Main Component側でPrototypeを設定する
+  - ただし、Componentが別ページや外部のLibrary Fileは設定できないので、インスタンス側にPrototype設定してOK
+- SheetやDialogなどのモーダルは、PrototypeのOverlayを使うこと。
+- 画面上部のツールバーにある戻るボタン、DialogのCloseボタンなどは、PrototypeのBackやOverlay Closeなどを使うこと。
+- 勝手にプロトタイプ用の余計なオブジェクト・レイヤーを追加しないこと。必要な場合は、ユーザーに確認をとること。
+
+
 ## 編集後の確認と報告
 
 変更内容に応じて、以下を確認すること。
