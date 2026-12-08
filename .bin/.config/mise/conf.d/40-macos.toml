@@ -59,6 +59,46 @@ FlashDateSeparators = true
 [bootstrap.settings.macos.defaults."com.apple.screensaver"]
 askForPassword = 1
 
+# Rexの一般設定はinit.luaではなくmacOS defaultsへ保存される
+[bootstrap.settings.macos.defaults."com.superlogical.rex"]
+"Workspace.allowsTerminalNotifications" = true
+"Workspace.appearance" = "system"
+"Workspace.darkThemeID" = "whitby-bay"
+"Workspace.darkUsesExtendedThemePalette" = false
+"Workspace.experiments.isAdvancedAppearanceEnabled" = true
+"Workspace.fadesInactivePanes" = true
+"Workspace.inactivePaneContentOpacity" = 0.8
+"Workspace.inactivePaneFadeMode" = "both"
+"Workspace.inactivePaneSurfaceOpacity" = 0.8
+"Workspace.interfaceStyle" = "useTheme"
+"Workspace.lightThemeID" = "alpine-milk"
+"Workspace.lightUsesExtendedThemePalette" = false
+"Workspace.paneDensity" = "compact"
+"Workspace.paneHeaderVisibility" = "hidden"
+"Workspace.tabBarEdge" = "top"
+"Workspace.tabStyle" = "horizontal"
+"Workspace.terminalCellHeightPercent" = 10.0
+"Workspace.terminalCursorStyle" = "block"
+"Workspace.terminalFontName" = "HackGen Console NF"
+"Workspace.terminalFontPointSize" = 16.0
+"Workspace.terminalImproveTextContrast" = false
+"Workspace.terminalOptionKeyBehavior" = "actsAsAlt"
+"Workspace.terminalPaddingColor" = "background"
+"Workspace.terminalPaddingX" = 28.0
+"Workspace.terminalPaddingY" = 20.0
+"Workspace.terminalUseThemePalette" = false
+"Workspace.terminalUsesDisplayP3" = false
+"Workspace.tintsPanesWithProgramBackground" = false
+"Workspace.toolbarBehavior" = "alwaysShow"
+"Workspace.usesAdvancedCustomization" = true
+"Workspace.usesInactiveWindowStyles" = false
+"Workspace.usesPaneGlass" = false
+"Workspace.windowBlurPercent" = 40.0
+"Workspace.windowBrightnessPercent" = 0.0
+"Workspace.windowSaturationPercent" = 100.0
+"Workspace.windowTransparencyPercent" = 10.0
+"rex.agents.names-sessions" = false
+
 [[bootstrap.settings.macos.defaults_entries]]
 domain = "com.apple.screensaver"
 key = "idleTime"

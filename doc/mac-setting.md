@@ -144,7 +144,7 @@ miseで自動化した項目も、初期設定時の確認用に取り消し線�
 - Finderツールバーを右クリックしてカスタマイズ
     <img width="738" height="50" alt="image" src="https://github.com/user-attachments/assets/8ad1c380-acb9-4b11-aab5-e699461fc8dd" />
     - 不要なものを消す
-    - アプリケーションフォルダから`Chrome` `Code` `Ghostty` `Ps` `Ai` を `⌘ドラッグ` で追加
+    - アプリケーションフォルダから`Chrome` `Code` `Rex` `Ps` `Ai` を `⌘ドラッグ` で追加
     - `AirDrop` を追加
 - サイドバーに追加
     - `projects`

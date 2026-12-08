@@ -14,7 +14,6 @@ mise dot apply --yes "$HOME/.config/gh/config.yml" "$HOME/.gitconfig"
 "~/.claude/statusline.sh" = { mode = "symlink" }
 "~/.codex/config.toml" = { mode = "copy", create_if_missing = true }
 "~/.config/gh/config.yml" = { mode = "symlink" }
-"~/.config/ghostty/config" = { mode = "symlink" }
 "~/.config/snapzy/config.toml" = { mode = "symlink" }
 "~/.gitconfig" = { mode = "symlink" }
 "~/.gitignore_global" = { mode = "symlink" }
