@@ -8,6 +8,7 @@ python = "latest"
 "npm:@github/copilot" = "latest"
 "npm:@playwright/cli" = "latest"
 "npm:chrome-devtools-mcp" = "latest"
+"npm:cf" = "latest"
 
 [env]
 UV_PYTHON_PREFERENCE = "only-system"

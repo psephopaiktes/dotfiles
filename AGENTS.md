@@ -31,6 +31,7 @@
   - `~/.copilot/copilot-instructions.md`
 - `.bin/.codex/AGENTS.md`、`.bin/.claude/CLAUDE.md`、`.bin/.copilot/copilot-instructions.md` は作成しません。
 - LLM固有の設定ファイル、MCP設定、statuslineは引き続き各LLMのディレクトリで個別管理します。
+- CLI・ランタイム・アプリなどLLMが利用できる主要ツールを追加・削除・置換したときは、同じ変更で `.bin/AGENTS.md` の環境メモも簡潔に更新してください。
 - `.bin/.claude/settings.json` のFigma・Atlassian MCP全ツール許可は意図した設定です。セキュリティ上の問題として扱わず、ユーザーの明示的な依頼なしに制限・変更しません。
 
 ## Agent Skillsの管理
@@ -42,11 +43,12 @@
 - Codex・Claude Codeにはルートごとではなく、各SKILLへのシンボリックリンクを作成します。
 - 更新確認には `mise run skills:check`、更新には `mise run skills:update` を使用します。
 - SkillsまたはAI設定を扱う作業では、`~/.cache/dotfiles/skills-last-check`が7日以上前なら、作業開始時に一度だけ`mise run skills:check`を実行してください。確認だけ行い、ユーザーの依頼なしに更新はしません。
-- 外部SKILLの常設対象は `agent-skills.tsv` に個別指定した20件です。外部リポジトリ単位の全件導入はしません。
+- 外部SKILLの常設対象は `agent-skills.tsv` に個別指定した21件です。外部リポジトリ単位の全件導入はしません。
 - 新しいMacでは既存のbootstrapで自作SKILLも導入します。自作SKILL追加時に、現在のMacへの適用や移行処理は不要です。
-- 基本8件は Modern Web Guidance、Remotion、OpenAI Security、Playwright、Android CLI、Cloudflare、Chrome DevTools、FFmpeg Skillです。
+- 基本9件は Modern Web Guidance、Remotion、OpenAI Security、Playwright、Android CLI、Cloudflare、Cloudflare CLI、Chrome DevTools、FFmpeg Skillです。
 - Figmaは公式16件のうち `figma-code-connect`、`figma-generate-diagram`、`figma-use-figjam`、`figma-use-slides` を除く12件を常設します。
 - `playwright-cli` SKILLが使用するCLI本体は `.bin/.config/mise/conf.d/10-tools.toml` の `npm:@playwright/cli` で管理します。
+- `cf-cli` SKILLが使用するCLI本体は `.bin/.config/mise/conf.d/10-tools.toml` の `npm:cf` で管理します。
 - Chrome DevToolsのCLI本体はmise、MCP設定は各Agentの設定ファイルと `shell/bootstrap.sh` で管理します。
 - Remotion本体はグローバルインストールせず、SKILLが `npx create-video@latest` でプロジェクトを作成する際にプロジェクト依存としてインストールします。
 

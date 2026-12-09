@@ -7,6 +7,7 @@ openai/skills	skills/.curated/security-best-practices	allow-hidden
 microsoft/playwright	playwright-cli
 android/skills	devtools/android-cli/SKILL.md
 cloudflare/skills	cloudflare
+cloudflare/skills	cf-cli
 ChromeDevTools/chrome-devtools-mcp	chrome-devtools
 kajisho5/ffmpeg-skill	ffmpeg-skill/SKILL.md	pin=plugin
 figma/mcp-server-guide	figma-code-workflows
