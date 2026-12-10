@@ -3,6 +3,7 @@
 # optionsは `allow-hidden` または `pin=<ref>` を指定する。
 GoogleChrome/modern-web-guidance	modern-web-guidance
 remotion-dev/skills	remotion-best-practices
+LottieFiles/motion-design-skill	motion-design
 openai/skills	skills/.curated/security-best-practices	allow-hidden
 microsoft/playwright	playwright-cli
 android/skills	devtools/android-cli/SKILL.md
