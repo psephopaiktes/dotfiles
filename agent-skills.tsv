@@ -2,6 +2,7 @@
 # 常設するSKILLだけを個別指定する。リポジトリ全件指定は使用しない。
 # optionsは `allow-hidden` または `pin=<ref>` を指定する。
 GoogleChrome/modern-web-guidance	modern-web-guidance
+google-gemini/demolab	skills/gemini-frontend-design
 remotion-dev/skills	remotion-best-practices
 LottieFiles/motion-design-skill	motion-design
 openai/skills	skills/.curated/security-best-practices	allow-hidden
