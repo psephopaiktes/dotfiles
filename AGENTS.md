@@ -14,7 +14,9 @@
 
 - `.bin/.config/mise/` をセットアップ定義の正本とし、共通設定は `config.toml`、パッケージ・ツール・リポジトリ・dotfiles・macOS defaults・タスクは `conf.d/*.toml` に分けて管理します。
 - 初期化と再適用には `mise bootstrap` を使用します。Homebrew Brewfileや独自のlink/install/defaultsスクリプトは作成しません。
-- ユーザーから「最新版にして」などセットアップ全体の更新を依頼された場合は、作業ツリーを確認してから `mise bootstrap --update --upgrade --skip-dirty` を使用します。設定の再適用だけなら `--upgrade` を省き、確認だけなら `mise bootstrap --dry-run --skip-dirty` を使用します。
+- Homebrew CLIは導入せず、mise内蔵の `brew`・`brew-cask` マネージャーでHomebrew Formula・Caskを管理します。パッケージの追加には `mise bootstrap packages use --global`、更新には `mise bootstrap packages upgrade` を使用します。
+- ユーザーから「最新版にして」などセットアップ全体の更新を依頼された場合は、作業ツリーを確認してから `mise bootstrap --self-update --update --upgrade --skip-dirty` を使用します。設定の再適用だけなら `--self-update`・`--upgrade` を省き、確認だけなら `mise bootstrap --dry-run --skip-dirty` を使用します。
+- mise・ツール・パッケージ・Agent Skillsの更新確認には `mise run --global --skip-tools updates:check` を使用します。macOSではLaunchAgentが7日間隔でパッケージ・アプリを自動更新し、mise本体・ツール・Agent Skillsは確認だけ行います。
 - `.bin/` の既存ファイルはシンボリックリンクへ即時反映されます。新規ファイルは `.bin/.config/mise/conf.d/30-repos-dotfiles.toml` の `[dotfiles]` に追加し、`mise dot apply` で反映します。
 - 認証トークン・秘密鍵・ログ・キャッシュ・自動生成ファイル・`node_modules` は `.bin/` の管理対象に含めません。
 - miseで宣言できない対話処理だけを `shell/bootstrap.sh` に記載します。
@@ -36,15 +38,15 @@
 
 ## Agent Skillsの管理
 
-- 外部SKILLの配布元はルートの `agent-skills.tsv` を正本とし、取得したSKILL実体はリポジトリへ保存しません。
+- 外部SKILLの配布元は `.bin/.config/mise/config.toml` の `[skills]` を正本とし、取得したSKILL実体はリポジトリへ保存しません。
 - 自作SKILLは `agent-skills/<skill-name>/SKILL.md` を正本としてリポジトリで管理します。ディレクトリ名とfrontmatterの `name` を一致させてください。
 - Figma Agentと共有するSKILLは単一の `SKILL.md` にまとめます。Figma側には同じファイルを手動登録し、変更時も更新します。
-- `shell/sync-skills.sh` が外部SKILLの最新版と `agent-skills/` 直下の自作SKILLを `~/.local/agent-skills` へ同期します。両者で名前が重複した場合は上書きせず停止します。
-- Codex・Claude Codeにはルートごとではなく、各SKILLへのシンボリックリンクを作成します。
+- miseが外部SKILLを取得し、自作SKILLとともに `~/.agents/skills` と `~/.claude/skills` へ個別にシンボリックリンクします。初期化と再適用では `mise skills sync --global --prune` を使用します。
+- GitHub認証はmise設定へトークンを保存せず、`github.credential_command` から `gh auth token` を実行して利用します。
 - 更新確認には `mise run skills:check`、更新には `mise run skills:update` を使用します。
-- SkillsまたはAI設定を扱う作業では、`~/.cache/dotfiles/skills-last-check`が7日以上前なら、作業開始時に一度だけ`mise run skills:check`を実行してください。確認だけ行い、ユーザーの依頼なしに更新はしません。
-- 外部SKILLの常設対象は `agent-skills.tsv` に個別指定した23件です。外部リポジトリ単位の全件導入はしません。
-- 新しいMacでは既存のbootstrapで自作SKILLも導入します。自作SKILL追加時に、現在のMacへの適用や移行処理は不要です。
+- グローバルのNode・Python・CLIを実行時点の最新版で解決するため、SKILL用の `mise.lock` は作成しません。
+- 外部SKILLの常設対象は `[skills]` に個別指定した23件です。`path = "skills/*"` や `mise skills add --all` によるリポジトリ単位の全件導入はしません。
+- 新しいMacでは既存のbootstrapで外部SKILLと自作SKILLを導入します。自作SKILL追加時は `[skills]` に `path:` の配布元を追加してください。
 - 基本11件は Modern Web Guidance、Gemini Frontend Design、Remotion、Motion Design、OpenAI Security、Playwright、Android CLI、Cloudflare、Cloudflare CLI、Chrome DevTools、FFmpeg Skillです。
 - Figmaは公式16件のうち `figma-code-connect`、`figma-generate-diagram`、`figma-use-figjam`、`figma-use-slides` を除く12件を常設します。
 - `gemini-frontend-design` は新規Web UIの作成・大幅リデザイン時の視覚設計に使います。ユーザー要件と既存デザインシステムを優先し、技術仕様・互換性・アクセシビリティは `modern-web-guidance` を優先します。SKILL内の美的制約を絶対視しません。
@@ -63,7 +65,7 @@
 ## Pythonの管理
 
 - Python本体は `.bin/.config/mise/conf.d/10-tools.toml` のmiseで管理し、`python = "latest"` で実行時点の最新安定版を利用します。
-- uv本体はHomebrewで管理し、`UV_PYTHON_PREFERENCE = "only-system"` と `UV_PYTHON_SEARCH_PATH` によりuv独自またはHomebrew依存のPythonを使用せず、miseが選択したPythonだけを利用します。プロジェクトで別バージョンが必要な場合は、そのプロジェクトのmise設定で宣言します。
+- uv本体はmiseの `brew` マネージャーでHomebrew Formulaとして管理し、`UV_PYTHON_PREFERENCE = "only-system"` と `UV_PYTHON_SEARCH_PATH` によりuv独自またはFormula依存のPythonを使用せず、miseが選択したPythonだけを利用します。プロジェクトで別バージョンが必要な場合は、そのプロジェクトのmise設定で宣言します。
 - dotfilesの初期設定またはPython・mise設定を扱う作業では、作業開始時にPythonの最新安定版を公式情報で確認し、miseの解決結果と一致することを確認してください。
 - プレリリース版や特定バージョンへの固定は、ユーザーから明示的に依頼された場合だけ行ってください。
-- HomebrewがFormulaの依存関係として導入するPythonは許可し、削除や禁止をしません。
+- miseの `brew` マネージャーがFormulaの依存関係として導入するPythonは許可し、削除や禁止をしません。

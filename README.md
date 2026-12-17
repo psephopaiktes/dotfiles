@@ -12,6 +12,7 @@
 1. ローカル設定のバックアップ
     - `~/projects`配下のローカルリポジトリ群は変更をPushしておく。DesktopやDownloadフォルダのバックアップ。
     - RaycastでExportコマンドの実施
+    - クラウドストレージ同期
 1. Music.app からサインアウト
     - メニューの`Account`からサインアウト
 1. Message.app からサインアウト
@@ -69,3 +70,36 @@
 
 1. miseで管理していないものをインストール
     - [Material Icon Font](https://fonts.google.com/download?icon.set=Material+Icons) ※自動導入分だけではフォントが足りない
+
+
+<br /><br />
+
+
+## パッケージ・アプリの管理
+
+Homebrew CLIやBrewfileは使用せず、mise内蔵の `brew`・`brew-cask` マネージャーで一元管理しています。新しいアプリを追加したい場合は以下の運用で。
+
+- 検索: [Homebrew Formulae](https://formulae.brew.sh/) でFormula・Cask名を調べる
+- 追加: [`mise bootstrap packages use --global`](https://mise.jdx.dev/cli/bootstrap/packages/use.html) で設定への追加とインストールを行う
+    ```zsh
+    mise bootstrap packages use --global brew:<formula>
+    mise bootstrap packages use --global brew-cask:<cask>
+    ```
+    追加先はmiseの `write_targets.packages` 設定により `.bin/.config/mise/conf.d/20-packages.toml` になる。
+- 更新: [`mise bootstrap packages upgrade`](https://mise.jdx.dev/cli/bootstrap/packages/upgrade.html) で設定済みのパッケージ・アプリを一括更新する
+    ```zsh
+    mise bootstrap packages upgrade
+    ```
+- 管理: インストール・更新ともmiseへ統一し、`brew install`・`brew upgrade` は使用しない
+
+[mise bootstrap](https://mise.jdx.dev/cli/bootstrap.html) でセットアップ全体を更新するときは、mise本体・リポジトリ・パッケージ・ツール・Agent Skillsをまとめて更新する。
+
+```zsh
+mise bootstrap --self-update --update --upgrade --skip-dirty
+```
+
+[LaunchAgent](https://mise.jdx.dev/bootstrap/launchd.html)が7日間隔で設定済みのパッケージ・アプリを自動更新し、mise本体・ツール・Agent Skillsの更新を確認する。結果は `~/Library/Logs/dotfiles-update-check.log` に記録する。手動で以下を実行した場合は確認だけで、更新は適用されない。
+
+```zsh
+mise run --global --skip-tools updates:check
+```

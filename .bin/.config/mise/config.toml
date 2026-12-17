@@ -1,12 +1,140 @@
-min_version = "2026.11.9"
+min_version = "2026.12.10"
 
 [settings]
 auto_install = true
+experimental = true
 
 [settings.dotfiles]
 root = "~/projects/dotfiles/.bin"
+
+[settings.github]
+credential_command = "gh auth token"
+
+[settings.skills]
+auto_sync = true
+builtin = false
+global_dirs = [".agents/skills", ".claude/skills"]
+prune = true
 
 [settings.write_targets]
 tools = "{{ config_source | dirname }}/conf.d/10-tools.toml"
 packages = "{{ config_source | dirname }}/conf.d/20-packages.toml"
 dotfiles = "{{ config_source | dirname }}/conf.d/30-repos-dotfiles.toml"
+
+[skills.modern-web-guidance]
+source = "github:GoogleChrome/modern-web-guidance"
+path = "skills/modern-web-guidance"
+ref = "main"
+
+[skills.gemini-frontend-design]
+source = "github:google-gemini/demolab"
+path = "skills/gemini-frontend-design"
+ref = "main"
+
+[skills.remotion-best-practices]
+source = "github:remotion-dev/skills"
+path = "skills/remotion-best-practices"
+ref = "main"
+
+[skills.motion-design]
+source = "github:LottieFiles/motion-design-skill"
+path = "skills/motion-design"
+ref = "main"
+
+[skills.security-best-practices]
+source = "github:openai/skills"
+path = "skills/.curated/security-best-practices"
+ref = "main"
+
+[skills.playwright-cli]
+source = "github:microsoft/playwright"
+path = "packages/playwright-core/src/tools/skills/playwright-cli"
+ref = "main"
+
+[skills.android-cli]
+source = "github:android/skills"
+path = "devtools/android-cli"
+ref = "main"
+
+[skills.cloudflare]
+source = "github:cloudflare/skills"
+path = "skills/cloudflare"
+ref = "main"
+
+[skills.cf-cli]
+source = "github:cloudflare/skills"
+path = "skills/cf-cli"
+ref = "main"
+
+[skills.chrome-devtools]
+source = "github:ChromeDevTools/chrome-devtools-mcp"
+path = "skills/chrome-devtools"
+ref = "main"
+
+[skills.ffmpeg-skill]
+source = "github:kajisho5/ffmpeg-skill"
+path = "ffmpeg-skill"
+ref = "plugin"
+
+[skills.figma-code-workflows]
+source = "github:figma/mcp-server-guide"
+path = "skills/figma-code-workflows"
+ref = "main"
+
+[skills.figma-create-new-file]
+source = "github:figma/mcp-server-guide"
+path = "skills/figma-create-new-file"
+ref = "main"
+
+[skills.figma-design-to-code]
+source = "github:figma/mcp-server-guide"
+path = "skills/figma-design-to-code"
+ref = "main"
+
+[skills.figma-generate-design]
+source = "github:figma/mcp-server-guide"
+path = "skills/figma-generate-design"
+ref = "main"
+
+[skills.figma-generate-library]
+source = "github:figma/mcp-server-guide"
+path = "skills/figma-generate-library"
+ref = "main"
+
+[skills.figma-generative-plugins]
+source = "github:figma/mcp-server-guide"
+path = "skills/figma-generative-plugins"
+ref = "main"
+
+[skills.figma-implement-motion]
+source = "github:figma/mcp-server-guide"
+path = "skills/figma-implement-motion"
+ref = "main"
+
+[skills.figma-shaders]
+source = "github:figma/mcp-server-guide"
+path = "skills/figma-shaders"
+ref = "main"
+
+[skills.figma-spec]
+source = "github:figma/mcp-server-guide"
+path = "skills/figma-spec"
+ref = "main"
+
+[skills.figma-swiftui]
+source = "github:figma/mcp-server-guide"
+path = "skills/figma-swiftui"
+ref = "main"
+
+[skills.figma-use]
+source = "github:figma/mcp-server-guide"
+path = "skills/figma-use"
+ref = "main"
+
+[skills.figma-use-motion]
+source = "github:figma/mcp-server-guide"
+path = "skills/figma-use-motion"
+ref = "main"
+
+[skills.figma-editing-guidelines]
+source = "path:~/projects/dotfiles/agent-skills/figma-editing-guidelines"

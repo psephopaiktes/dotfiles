@@ -8,7 +8,7 @@
 - ただしユーザーが想定しないような新しい観点での補足情報はOK
 
 ## 環境
-- macOS + zsh。パッケージ管理にはHomebrew・miseを使用する
+- macOS + zsh。パッケージ・アプリはmiseで管理し、Homebrew CLIは使用しない
 - ランタイムはNode.js LTS、最新安定版Python + uv、Rustを標準とする
 - 主なCLIは `git`、`gh`、`rg`、`fd`、`fzf`、`curl`、`tree`、`zoxide`、`ffmpeg`、`cargo`
 - 開発・自動化には `claude`、`codex`、`copilot`、`playwright-cli`、`chrome-devtools-mcp`、`cf`、`adb`、`xcodebuild` を利用できる

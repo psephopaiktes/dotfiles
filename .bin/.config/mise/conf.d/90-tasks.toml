@@ -9,8 +9,28 @@ run = "zsh ~/projects/dotfiles/shell/check.sh"
 
 [tasks."skills:check"]
 description = "Agent Skillsの更新を確認する"
-run = "zsh ~/projects/dotfiles/shell/update-skills.sh --check"
+run = "mise skills upgrade --global --dry-run"
 
 [tasks."skills:update"]
 description = "Agent Skillsを更新する"
-run = "zsh ~/projects/dotfiles/shell/update-skills.sh --sync"
+run = ["mise skills upgrade --global", "mise skills sync --global --prune"]
+
+[tasks."updates:check"]
+description = "mise・ツール・パッケージ・Agent Skillsの更新を確認する"
+run = """
+result=0
+{{ mise_bin }} version || result=1
+{{ mise_bin }} bootstrap packages upgrade --dry-run || result=1
+{{ mise_bin }} upgrade --global --dry-run || result=1
+exit "$result"
+"""
+
+[tasks."updates:weekly"]
+description = "パッケージ・アプリを更新し、mise・ツール・Agent Skillsの更新を確認する"
+run = """
+result=0
+{{ mise_bin }} bootstrap packages upgrade --yes || result=1
+{{ mise_bin }} version || result=1
+{{ mise_bin }} upgrade --global --dry-run || result=1
+exit "$result"
+"""

@@ -1,0 +1,6 @@
+{
+  "model": "Gemini 4 Hydrogen (High)",
+  "trustedWorkspaces": [
+    "/Users/a-hirata/projects/dotfiles"
+  ]
+}

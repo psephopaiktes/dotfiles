@@ -159,6 +159,16 @@ key = "AppleSymbolicHotKeys"
 path = ["65", "enabled"]
 value = false
 
+[bootstrap.macos.launchd.agents.dotfiles-update-check]
+program = "{{ mise_bin }}"
+args = ["run", "--global", "--skip-tools", "updates:weekly"]
+start_interval = 604800
+process_type = "Background"
+working_directory = "~/projects/dotfiles"
+environment = { PATH = "/opt/homebrew/bin:/usr/bin:/bin:/usr/sbin:/sbin" }
+stdout_path = "~/Library/Logs/dotfiles-update-check.log"
+stderr_path = "~/Library/Logs/dotfiles-update-check.err.log"
+
 [bootstrap.hooks]
 pre-defaults = """osascript -e 'tell application "System Settings" to quit' >/dev/null 2>&1 || true"""
 post-defaults = """
