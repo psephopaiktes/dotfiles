@@ -68,7 +68,7 @@ https://forest.watch.impress.co.jp/docs/news/2086112.html
     * ![image](https://github.com/psephopaiktes/dotfiles/assets/4294850/0864bfc2-713d-4ce0-925e-a379e54520b3)
     * ![image](https://github.com/psephopaiktes/dotfiles/assets/4294850/02d9316c-7157-48be-8010-217bc905a60c)
 0. システム言語を英語に変更
-0. 必要なら[会社VPNの接続](https://wiki.unext-info.jp/pages/viewpage.action?pageId=71448379)
+0. 必要なら[会社VPNの接続](https://cloud.wiki.unext-info.jp/wiki/spaces/UN/pages/24939490/VPN+SonicWall)
 0. OneDriveを切る
 0. デスクトップの場合、モニターがスリープからの復帰に反応しない場合もあるので設定
     - デバイスマネージャー → ユニバーサル シリアル バス コントローラー
