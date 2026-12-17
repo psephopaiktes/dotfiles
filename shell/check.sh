@@ -20,7 +20,9 @@ if [[ -z "$init_mise_min_version" || "$init_mise_min_version" != "$config_mise_m
 fi
 
 echo "...check zsh syntax"
-zsh -n init.sh shell/*.sh .bin/.zprofile .bin/.zshrc .bin/.zshenv
+for file in init.sh shell/*.sh .bin/.zprofile .bin/.zshrc .bin/.zshenv; do
+  zsh -n "$file"
+done
 
 echo "...check bash syntax"
 bash -n .bin/.claude/statusline.sh
