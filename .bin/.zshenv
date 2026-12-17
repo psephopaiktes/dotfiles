@@ -4,7 +4,7 @@ export EDITOR='code --wait'
 export VISUAL='code --wait'
 
 # PATH
-export PATH="/opt/homebrew/bin:/opt/homebrew/sbin:$PATH"
+export PATH="/opt/homebrew/opt/curl/bin:/opt/homebrew/bin:/opt/homebrew/sbin:$PATH"
 export PATH="$PATH:$HOME/bin"
 export PATH="$HOME/.local/bin:$PATH"
 export PATH="$HOME/.local/share/mise/shims:$PATH"

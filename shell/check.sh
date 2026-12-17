@@ -5,6 +5,7 @@ set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd -P)"
 REPO_ROOT="$(cd "$SCRIPT_DIR/.." && pwd -P)"
+export MISE_CONFIG_DIR="$REPO_ROOT/.bin/.config/mise"
 cd "$REPO_ROOT"
 
 echo "...check mise config"
@@ -19,7 +20,7 @@ if [[ -z "$init_mise_min_version" || "$init_mise_min_version" != "$config_mise_m
 fi
 
 echo "...check zsh syntax"
-zsh -n init.sh shell/*.sh .bin/.zshrc .bin/.zshenv
+zsh -n init.sh shell/*.sh .bin/.zprofile .bin/.zshrc .bin/.zshenv
 
 echo "...check bash syntax"
 bash -n .bin/.claude/statusline.sh

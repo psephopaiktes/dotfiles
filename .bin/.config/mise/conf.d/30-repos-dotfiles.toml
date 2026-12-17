@@ -15,9 +15,11 @@ mise dot apply --yes "$HOME/.config/gh/config.yml" "$HOME/.gitconfig"
 "~/.codex/config.toml" = { mode = "copy", create_if_missing = true }
 "~/.config/gh/config.yml" = { mode = "symlink" }
 "~/.config/snapzy/config.toml" = { mode = "symlink" }
+"~/.gemini/antigravity-cli/settings.json" = { mode = "symlink" }
 "~/.gitconfig" = { mode = "symlink" }
 "~/.gitignore_global" = { mode = "symlink" }
 "~/.npmrc" = { mode = "symlink" }
+"~/.zprofile" = { mode = "symlink" }
 "~/.zshenv" = { mode = "symlink" }
 "~/.zshrc" = { mode = "symlink" }
 "~/AGENTS.md" = { mode = "symlink" }

@@ -11,5 +11,5 @@
 - macOS + zsh。パッケージ・アプリはmiseで管理し、Homebrew CLIは使用しない
 - ランタイムはNode.js LTS、最新安定版Python + uv、Rustを標準とする
 - 主なCLIは `git`、`gh`、`rg`、`fd`、`fzf`、`curl`、`tree`、`zoxide`、`ffmpeg`、`cargo`
-- 開発・自動化には `claude`、`codex`、`copilot`、`playwright-cli`、`chrome-devtools-mcp`、`cf`、`adb`、`xcodebuild` を利用できる
+- 開発・自動化には `claude`、`codex`、`copilot`、`agy`、`playwright-cli`、`chrome-devtools-mcp`、`cf`、`adb`、`xcodebuild` を利用できる
 - 必要なコマンドは実行前に `command -v` で確認する

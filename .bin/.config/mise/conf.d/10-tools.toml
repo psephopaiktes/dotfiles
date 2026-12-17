@@ -12,4 +12,4 @@ python = "latest"
 
 [env]
 UV_PYTHON_PREFERENCE = "only-system"
-UV_PYTHON_SEARCH_PATH = { value = "{{ tools.python.path }}/bin", tools = true }
+UV_PYTHON_SEARCH_PATH = "{{ env.HOME }}/.local/share/mise/shims"

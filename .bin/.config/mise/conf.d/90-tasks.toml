@@ -22,6 +22,7 @@ result=0
 {{ mise_bin }} version || result=1
 {{ mise_bin }} bootstrap packages upgrade --dry-run || result=1
 {{ mise_bin }} upgrade --global --dry-run || result=1
+{{ mise_bin }} skills upgrade --global --dry-run || result=1
 exit "$result"
 """
 
@@ -32,5 +33,6 @@ result=0
 {{ mise_bin }} bootstrap packages upgrade --yes || result=1
 {{ mise_bin }} version || result=1
 {{ mise_bin }} upgrade --global --dry-run || result=1
+{{ mise_bin }} skills upgrade --global --dry-run || result=1
 exit "$result"
 """
