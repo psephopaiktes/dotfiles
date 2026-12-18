@@ -45,6 +45,7 @@ adopt = true
 "brew-cask:imageoptim" = { os = "macos" }
 "brew-cask:keycastr" = { os = "macos" }
 "brew-cask:logi-options+" = { os = "macos" }
+"brew-cask:lm-studio" = { os = "macos" }
 "brew-cask:monitorcontrol" = { os = "macos" }
 "brew-cask:obsidian" = { os = "macos" }
 "brew-cask:raycast" = { os = "macos" }

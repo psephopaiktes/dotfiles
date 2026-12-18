@@ -97,7 +97,7 @@ askForPassword = 1
 "Workspace.windowBrightnessPercent" = 0.0
 "Workspace.windowSaturationPercent" = 100.0
 "Workspace.windowTransparencyPercent" = 10.0
-"rex.agents.names-sessions" = false
+"rex.agents.names-sessions" = true
 
 [[bootstrap.settings.macos.defaults_entries]]
 domain = "com.apple.screensaver"

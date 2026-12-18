@@ -3,6 +3,9 @@
 [@psephopaiktes](https://github.com/psephopaiktes/) のMac初期設定用
 
 
+## 検討中
+- [ ] Snapzyいらんかも
+
 <br /><br />
 
 
@@ -18,10 +21,10 @@
     - メニューの`Account`からサインアウト
 1. Message.app からサインアウト
     - メニューの`Messages`>`Preferences`の`iMessage`タブからサインアウト
+1. 常駐アプリを切る
 1. iCloud からサインアウト
-    - `` >`System Preference` > 自分のApple IDを選択
     - `iCloud`で`Find My`を無効化
-    - 最下部からサインアウト
+    - アカウントメニューの最下部からサインアウト
 1. ペアリングした Bluetooth デバイスをすべて削除
 
 ### 初期化

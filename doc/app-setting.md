@@ -21,8 +21,8 @@ slack | ログイン*2
 --|--
 Obsidian | サインイン、プラグイン同期設定をすべてに。コミュニティプラグインを有効化
 ImageOptim | 最適化レベル: 非常に高い
+LM Studio | 初回起動後、`google/gemma-4-12b-qat`（Gemma 4 12B QAT、Q4_0、約7GB）を `lms get google/gemma-4-12b-qat` で取得
 LINE | Login, Chats > 送信方法⌘Enter
-AppCleaner | Smart DeleteをON
 アーカイブユーティリティ | 起動して設定 展開後:アーカイブをゴミ箱に入れる
 IINA | ユーティリティ > デフォルトアプリにする<br>import keyconfig
 Forklift | 一般>ターミナルを変更、外観>テーマをDefault, Hide Mini、https://binarynights.com/manual#fileviewer 高いしCyberduckでいいかも,,,
@@ -34,5 +34,4 @@ Shortcut | ミュートのオートメーションを有効化
 
 ## 全て終わってから
 - `システム設定` > `一般` > `ログイン項目と機能拡張` を整理
-  - `機能拡張`からCore Sync を無効化
 - よく使うBluetoothデバイスは繋いどく
