@@ -40,7 +40,7 @@
 
 1. パスワード、指紋などを登録
 
-1. Gitを使えるようにするために Command Line Tools をインストールして同意
+1. Gitを使えるようにするために Command Line Tools をインストール→実際に**Xcodeを起動**して同意
     ```zsh
     xcode-select --install
     ```
