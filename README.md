@@ -13,6 +13,7 @@
     - `~/projects`配下のローカルリポジトリ群は変更をPushしておく。DesktopやDownloadフォルダのバックアップ。
     - RaycastでExportコマンドの実施
     - クラウドストレージ同期
+    - Logi Option のバックアップ確認
 1. Music.app からサインアウト
     - メニューの`Account`からサインアウト
 1. Message.app からサインアウト

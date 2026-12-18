@@ -30,15 +30,15 @@ NSAutomaticDashSubstitutionEnabled = false
 NSAutomaticPeriodSubstitutionEnabled = false
 NSAutomaticQuoteSubstitutionEnabled = false
 NSCloseAlwaysConfirmsChanges = true
-NSRecentApplicationsLimit = 10
-NSRecentDocumentsLimit = 10
-NSRecentServersLimit = 10
+NSRecentApplicationsLimit = 0
+NSRecentDocumentsLimit = 0
+NSRecentServersLimit = 0
 
 [bootstrap.settings.macos.defaults."com.apple.dock"]
 "expose-group-apps" = true
 mineffect = "scale"
 "minimize-to-application" = true
-"wvous-bl-corner" = 3
+"wvous-bl-corner" = 11
 "wvous-bl-modifier" = 0
 "wvous-br-corner" = 5
 "wvous-br-modifier" = 0

@@ -54,8 +54,6 @@ adopt = true
 "brew-cask:snapzy" = { os = "macos" }
 "brew-cask:visual-studio-code" = { os = "macos" }
 "brew-cask:zoom" = { os = "macos" }
-"mas:1487937127" = "latest"                           # Craft
-"mas:1580323719" = "latest"                           # EdgeView
 "mas:1502839586" = "latest"                           # Hand Mirror
 "mas:361285480" = "latest"                            # Keynote
 "mas:361304891" = "latest"                            # Numbers
