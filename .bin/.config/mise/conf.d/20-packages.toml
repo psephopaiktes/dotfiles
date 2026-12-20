@@ -21,6 +21,7 @@ adopt = true
 "brew-cask:amical" = { os = "macos" }
 "brew-cask:appcleaner" = { os = "macos" }
 "brew-cask:artcraft-launcher" = { os = "macos" }
+"brew-cask:android/tap/android-cli" = { os = "macos" }
 "brew-cask:android-platform-tools" = { os = "macos" }
 "brew-cask:android-studio" = { os = "macos" }
 "brew-cask:antigravity-cli" = { os = "macos" }
@@ -55,10 +56,10 @@ adopt = true
 "brew-cask:snapzy" = { os = "macos" }
 "brew-cask:visual-studio-code" = { os = "macos" }
 "brew-cask:zoom" = { os = "macos" }
-"mas:1502839586" = "latest"                           # Hand Mirror
-"mas:361285480" = "latest"                            # Keynote
-"mas:361304891" = "latest"                            # Numbers
-"mas:361309726" = "latest"                            # Pages
-"mas:425424353" = "latest"                            # The Unarchiver
-"mas:497799835" = "latest"                            # Xcode
-"mas:1127676902" = "latest"                           # アニメ画像に変換する君
+"mas:1502839586" = "latest"                            # Hand Mirror
+"mas:361285480" = "latest"                             # Keynote
+"mas:361304891" = "latest"                             # Numbers
+"mas:361309726" = "latest"                             # Pages
+"mas:425424353" = "latest"                             # The Unarchiver
+"mas:497799835" = "latest"                             # Xcode
+"mas:1127676902" = "latest"                            # アニメ画像に変換する君

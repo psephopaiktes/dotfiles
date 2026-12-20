@@ -10,7 +10,7 @@ Logi Options + | ログイン、デバイスのバックアップを復元
 クラウドストレージ | ログイン
 Figma| [Font Installer](https://www.figma.com/ja-jp/downloads/?fuid=636494703104775006)をセットアップ
 Visual Studio Code | GitHubでログイン
-Raycast | 設定ファイルをDropboxからImport
+Raycast | 設定ファイルをDropboxからImport。`Set Up Passwordless Doorstopper`を実行しとく
 Better Touch Tool |  設定同期, Launch BTT on startup, ライセンスキーをアップロード<br>ウィンドウスナップ → Preview:Bg #000 20%, Border 0%, Radius 12px
 slack | ログイン*2
 
@@ -35,3 +35,4 @@ Shortcut | ミュートのオートメーションを有効化
 ## 全て終わってから
 - `システム設定` > `一般` > `ログイン項目と機能拡張` を整理
 - よく使うBluetoothデバイスは繋いどく
+- ガレッジバンド、iMovieあたりは消す

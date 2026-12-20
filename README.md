@@ -5,13 +5,14 @@
 
 ## 検討中
 - [ ] Snapzyいらんかも
+- [ ] 暫定: 
+    - sudo defaults write com.apple.CoreBrightness LEBacklightMode -int 0 でオフにした。BTTでオンにできるはず
+    - 戻すなら sudo defaults delete com.apple.CoreBrightness LEBacklightMode
+
 
 <br /><br />
 
-
-## 既存の端末を初期化する場合 (任意)
-
-### 事前準備
+## 旧Macの対応
 1. ローカル設定のバックアップ
     - `~/projects`配下のローカルリポジトリ群は変更をPushしておく。DesktopやDownloadフォルダのバックアップ。
     - RaycastでExportコマンドの実施
@@ -27,12 +28,11 @@
     - アカウントメニューの最下部からサインアウト
 1. ペアリングした Bluetooth デバイスをすべて削除
 
-### 初期化
+### そのまま初期化する場合
 
 [Macを消去して工場出荷時の初期設定にリセットする - Apple サポート (日本)](https://support.apple.com/ja-jp/102664)
 
-※ OSに対応した最新の情報を確認する
-※ 初期設定時は**いったん英語ですすめる**ことを推奨
+※ OSに対応した最新の情報を確認すること
 
 
 <br /><br />
@@ -42,7 +42,7 @@
 
 **適宜再起動推奨**
 
-1. パスワード、指紋などを登録
+1. パスワードと指紋を登録
 
 1. Gitを使えるようにするために Command Line Tools をインストール→実際に**Xcodeを起動**して同意
     ```zsh
