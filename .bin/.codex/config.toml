@@ -2,8 +2,8 @@
 # ChatGPT and Codex own the active file, so link.sh never overwrites it.
 # Update this template and the active file together when changing personal defaults.
 
-model = "gpt-5.6-sol"
-model_reasoning_effort = "ultra"
+# model = "gpt-5.6-sol"
+model_reasoning_effort = "medium"
 hide_agent_reasoning = true
 notify = ["bash", "-lc", "afplay /System/Library/Sounds/Ping.aiff"]
 

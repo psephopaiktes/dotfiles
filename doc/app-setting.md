@@ -19,17 +19,18 @@ slack | ログイン*2
 ## Other
 アプリ | 設定項目
 --|--
-Obsidian | サインイン、プラグイン同期設定をすべてに。コミュニティプラグインを有効化
+Obsidian | サインイン。Obsidian Sync接続時、ローカルVaultは ~/obsidian に作成する(~/DocumentsやiCloud Drive配下は選ばない)。<br>プラグイン同期設定をすべてに。コミュニティプラグインを有効化
 ImageOptim | 最適化レベル: 非常に高い
 LM Studio | 初回起動後、`google/gemma-4-12b-qat`（Gemma 4 12B QAT、Q4_0、約7GB）を `lms get google/gemma-4-12b-qat` で取得
 LINE | Login, Chats > 送信方法⌘Enter
-アーカイブユーティリティ | 起動して設定 展開後:アーカイブをゴミ箱に入れる
+アーカイブユーティリティ, The Unarchiver | 起動して設定 展開後:アーカイブをゴミ箱に入れる, アナリティクスをオフ
 IINA | ユーティリティ > デフォルトアプリにする<br>import keyconfig
 Forklift | 一般>ターミナルを変更、外観>テーマをDefault, Hide Mini、https://binarynights.com/manual#fileviewer 高いしCyberduckでいいかも,,,
-amical | `F19`(Keychromeの🎙️)で音声入力. `F19+Space`でハンズフリー。英語が入力される場合は`言語を自動検出`の**下**の選択肢をJapaneseに。(スイッチはオンに戻してもOK)。モデルはWhisper medium
 Snapzy | チュートリアルを無視して `⌘,`で設定を開き、`詳細`→`バックアップを読み込む`から`~/config/snapzy`
 Shortcut | ミュートのオートメーションを有効化
 フォント | Dropbox/Appからフォントをインストール
+ChatGPT | `F19`(Keychromeの🎙️)で音声入力. メモリを有効化
+
 
 
 ## 全て終わってから

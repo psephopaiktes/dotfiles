@@ -9,6 +9,7 @@ adopt = true
 "brew:gh" = "latest"
 "brew:git-lfs" = "latest"
 "brew:mas" = "latest"
+"brew:msedit" = "latest"
 "brew:ripgrep" = "latest"
 "brew:rust" = "latest"
 "brew:terminal-notifier" = "latest"
@@ -18,7 +19,6 @@ adopt = true
 "brew:woff2" = "latest"
 "brew:zoxide" = "latest"
 "brew:zsh-autosuggestions" = "latest"
-"brew-cask:amical" = { os = "macos" }
 "brew-cask:appcleaner" = { os = "macos" }
 "brew-cask:artcraft-launcher" = { os = "macos" }
 "brew-cask:android/tap/android-cli" = { os = "macos" }
@@ -51,6 +51,7 @@ adopt = true
 "brew-cask:obsidian" = { os = "macos" }
 "brew-cask:raycast" = { os = "macos" }
 "brew-cask:rex-app" = { os = "macos" }
+"brew-cask:saffsanity/sill/sill" = { os = "macos" }
 "brew-cask:sf-symbols" = { os = "macos" }
 "brew-cask:slack" = { os = "macos" }
 "brew-cask:snapzy" = { os = "macos" }
