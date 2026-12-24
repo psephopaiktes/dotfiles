@@ -1,12 +1,39 @@
 ---
-name: figma-editing-guidelines
+name: figma-polish
 description: FigmaのDesignファイルを作成・編集するときに、既存資産の再利用、Auto Layout、命名、一括編集の共通ルールを適用する。デザインからコードへの変換のみを行う作業は対象外。
 ---
 
-# Figma Editing Guidelines
+# Figma Polish
 
 人間が読みやすく、再利用・変更しやすいFigmaの構造を維持する。
 対象ファイルのルールと既存資産を確認し、編集後に構造と表示を検証する。
+
+## Figma Design Guidelines
+
+Figma Designファイルを作成・編集する際は、作業開始前に
+Figmaの「Library Guidelines」機能に登録されたルールを確認すること。
+
+### 参照対象
+
+- 編集対象のファイル自体に登録されたGuidelines
+- 編集対象のファイルで有効になっているすべてのライブラリのGuidelines
+
+### 取得手順
+
+Figma MCPを使用し、以下の手順で取得すること。
+
+1. `get_libraries` で有効なライブラリを特定する。
+2. `list_library_guidelines` で対象ファイル自身および各ライブラリの
+   Guidelinesファイルを一覧取得する。
+3. `get_library_guidelines` で各Guidelinesファイルの内容を取得する。
+
+### 適用ルール
+
+- 取得したデザインルールに従って作業すること。
+- ルールが競合する場合は、より具体的な適用対象を持つルールを優先すること。
+  例：対象ファイル固有 > プラットフォーム固有 > 全体共通
+- Guidelinesが登録されていない場合は、そのまま作業を続行すること。
+- 取得に失敗した場合は、未登録と区別し、その旨をユーザーに報告すること。
 
 ## ルールの適用
 

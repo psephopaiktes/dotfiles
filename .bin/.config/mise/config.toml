@@ -76,6 +76,16 @@ source = "github:kajisho5/ffmpeg-skill"
 path = "ffmpeg-skill"
 ref = "plugin"
 
+[skills.cx-figma-find]
+source = "github:u-next/cx-agent-plugins"
+path = "plugins/cx/skills/cx-figma-find"
+ref = "main"
+
+[skills.cx-jira-create]
+source = "github:u-next/cx-agent-plugins"
+path = "plugins/cx/skills/cx-jira-create"
+ref = "main"
+
 [skills.figma-code-workflows]
 source = "github:figma/mcp-server-guide"
 path = "skills/figma-code-workflows"
@@ -136,5 +146,5 @@ source = "github:figma/mcp-server-guide"
 path = "skills/figma-use-motion"
 ref = "main"
 
-[skills.figma-editing-guidelines]
-source = "path:~/projects/dotfiles/agent-skills/figma-editing-guidelines"
+[skills.figma-polish]
+source = "path:~/projects/dotfiles/agent-skills/figma-polish"

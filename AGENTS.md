@@ -46,9 +46,10 @@
 - 更新確認には `mise run skills:check`、更新には `mise run skills:update` を使用します。
 - グローバルのNode・Python・CLIを実行時点の最新版で解決するため、SKILL用の `mise.lock` は作成しません。
 - RexのSkillとAgent Hookは外部SKILL管理の例外とし、取得物をリポジトリへ保存せず、bootstrapの最終フックで `rex skill setup --session-naming --agent claude --agent codex` を実行して生成します。Codex Hookの初回承認は各Macで行います。
-- 外部SKILLの常設対象は `[skills]` に個別指定した23件です。`path = "skills/*"` や `mise skills add --all` によるリポジトリ単位の全件導入はしません。
+- 外部SKILLの常設対象は `[skills]` に個別指定した25件です。`path = "skills/*"` や `mise skills add --all` によるリポジトリ単位の全件導入はしません。
 - 新しいMacでは既存のbootstrapで外部SKILLと自作SKILLを導入します。自作SKILL追加時は `[skills]` に `path:` の配布元を追加してください。
 - 基本11件は Modern Web Guidance、Gemini Frontend Design、Remotion、Motion Design、OpenAI Security、Playwright、Android CLI、Cloudflare、Cloudflare CLI、Chrome DevTools、FFmpeg Skillです。
+- 社内SKILLは `cx-figma-find` と `cx-jira-create` の2件を常設します。
 - Figmaは公式16件のうち `figma-code-connect`、`figma-generate-diagram`、`figma-use-figjam`、`figma-use-slides` を除く12件を常設します。
 - `gemini-frontend-design` は新規Web UIの作成・大幅リデザイン時の視覚設計に使います。ユーザー要件と既存デザインシステムを優先し、技術仕様・互換性・アクセシビリティは `modern-web-guidance` を優先します。SKILL内の美的制約を絶対視しません。
 - `motion-design` と `figma-use-motion` はモーション設計の参考として使い、ユーザー要件・既存デザイン・各プラットフォームの公式仕様を優先します。SKILL内の演出ルールを絶対視せず、不要なアニメーションは追加しません。
