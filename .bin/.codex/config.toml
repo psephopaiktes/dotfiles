@@ -1,11 +1,5 @@
-# Initial setup template for ~/.codex/config.toml.
-# ChatGPT and Codex own the active file, so link.sh never overwrites it.
-# Update this template and the active file together when changing personal defaults.
-
-# model = "gpt-5.6-sol"
 model_reasoning_effort = "medium"
 hide_agent_reasoning = true
-notify = ["bash", "-lc", "afplay /System/Library/Sounds/Ping.aiff"]
 
 [tui]
 status_line = ["current-dir", "git-branch", "model-with-reasoning", "context-used"]
@@ -18,13 +12,17 @@ url = "https://mcp.figma.com/mcp"
 command = "/bin/zsh"
 args = ["-c", "exec mise x -- chrome-devtools-mcp --categoryExtensions --memoryDebugging"]
 
+[features]
+memories = true
+
+[memories]
+generate_memories = true
+use_memories = true
+
 [desktop]
 followUpQueueMode = "steer"
 conversationDetailMode = "STEPS_PROSE"
-sansFontSize = 14
-codeFontSize = 13
 ambient-suggestions-enabled = false
-selected-avatar-id = "null-signal"
 avatar-overlay-pet-visible = false
 open-link-in-target-preference = "external-browser"
 open-local-url-in-target-preference = "external-browser"
