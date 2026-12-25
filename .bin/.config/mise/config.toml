@@ -146,5 +146,8 @@ source = "github:figma/mcp-server-guide"
 path = "skills/figma-use-motion"
 ref = "main"
 
+[skills.eli10]
+source = "path:~/projects/dotfiles/agent-skills/eli10"
+
 [skills.figma-polish]
 source = "path:~/projects/dotfiles/agent-skills/figma-polish"
