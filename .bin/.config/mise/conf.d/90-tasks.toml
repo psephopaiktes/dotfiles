@@ -1,8 +1,24 @@
 [bootstrap.hooks.final]
-description = "RexをClaude CodeとCodexへ連携する"
+description = "Claude CodeとCodexにRexとEGMを設定する"
 run = """
 if command -v rex >/dev/null 2>&1; then
   rex skill setup --session-naming --agent claude --agent codex
+fi
+
+# 設定ファイルだけでは初回のプラグイン取得が完了しないため、各CLIで導入する
+if command -v codex >/dev/null 2>&1; then
+  if ! codex plugin list --marketplace egm --json 2>/dev/null | jq -se 'any(.[].installed[]; .pluginId == "egm@egm")' >/dev/null; then
+    codex plugin marketplace add google/elephant-goldfish-model
+    codex plugin add egm@egm
+  fi
+fi
+if command -v claude >/dev/null 2>&1; then
+  if ! claude plugin marketplace list --json | jq -e 'any(.[]; .name == "egm")' >/dev/null; then
+    claude plugin marketplace add google/elephant-goldfish-model
+  fi
+  if ! claude plugin list --json | jq -e 'any(.[]; .id == "egm@egm" and .scope == "user")' >/dev/null; then
+    claude plugin install egm@egm --scope user
+  fi
 fi
 """
 

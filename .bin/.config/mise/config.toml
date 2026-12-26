@@ -13,7 +13,7 @@ credential_command = "gh auth token"
 [settings.skills]
 auto_sync = true
 builtin = false
-global_dirs = [".agents/skills", ".claude/skills"]
+global_dirs = [".agents/skills", ".claude/skills", ".local/share/skill-sources"]
 prune = true
 
 [settings.write_targets]
@@ -30,6 +30,17 @@ ref = "main"
 source = "github:google-gemini/demolab"
 path = "skills/gemini-frontend-design"
 ref = "main"
+
+# 自動検出される場所には明示指定専用の入口だけを置く
+[skills.impeccable-upstream]
+source = "github:pbakaus/impeccable"
+path = ".agents/skills/impeccable"
+ref = "main"
+dirs = [".local/share/skill-sources"]
+
+[skills.impeccable]
+source = "path:~/projects/dotfiles/agent-skills/impeccable"
+dirs = [".agents/skills", ".claude/skills"]
 
 [skills.remotion-best-practices]
 source = "github:remotion-dev/skills"

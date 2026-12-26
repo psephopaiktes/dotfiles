@@ -26,6 +26,7 @@ adopt = true
 "brew-cask:android-studio" = { os = "macos" }
 "brew-cask:antigravity-cli" = { os = "macos" }
 "brew-cask:bettertouchtool" = { os = "macos" }
+"brew-cask:blender" = { os = "macos" }
 "brew-cask:chatgpt" = { os = "macos" }
 "brew-cask:discord" = { os = "macos" }
 "brew-cask:dropbox" = { os = "macos" }
@@ -55,6 +56,7 @@ adopt = true
 "brew-cask:sf-symbols" = { os = "macos" }
 "brew-cask:slack" = { os = "macos" }
 "brew-cask:snapzy" = { os = "macos" }
+"brew-cask:tailscale-app" = { os = "macos" }
 "brew-cask:visual-studio-code" = { os = "macos" }
 "brew-cask:zoom" = { os = "macos" }
 "mas:1502839586" = "latest"                            # Hand Mirror

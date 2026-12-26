@@ -1,6 +1,9 @@
 model_reasoning_effort = "medium"
 hide_agent_reasoning = true
 
+[sandbox_workspace_write]
+network_access = true
+
 [tui]
 status_line = ["current-dir", "git-branch", "model-with-reasoning", "context-used"]
 status_line_use_colors = true
@@ -11,6 +14,13 @@ url = "https://mcp.figma.com/mcp"
 [mcp_servers.chrome-devtools]
 command = "/bin/zsh"
 args = ["-c", "exec mise x -- chrome-devtools-mcp --categoryExtensions --memoryDebugging"]
+
+[marketplaces.egm]
+source_type = "git"
+source = "https://github.com/google/elephant-goldfish-model.git"
+
+[plugins."egm@egm"]
+enabled = true
 
 [features]
 memories = true
