@@ -11,6 +11,9 @@
 - ソフトウェアの仕様書・設計書のレビューを依頼されたら、原則としてElephant-Goldfish Model（EGM）の `egm:egm-review` を使い、作成時の会話を引き継がないサブエージェントにレビューを依頼する。
 - Claude Codeで通常の文章による依頼を受けた場合は、`claude plugin list --json` で有効な `egm@egm` の `installPath` を確認し、そこを `CLAUDE_PLUGIN_ROOT` として `skills/egm-review/SKILL.md` を読んで従う。
 
+## Figma
+- Figma Designファイルの新規作成・編集では、作業前に必ず `~/projects/dotfiles/agent-skills/figma-polish/SKILL.md` を読み、公式のFigma SKILLと併用する。完了前にAuto Layoutの適用状況を検証する。閲覧やコード変換のみの作業は対象外とする。
+
 ## Impeccable
 - 「Impeccableを使って」など、ユーザーが使用を明示した場合だけ `~/projects/dotfiles/agent-skills/impeccable/SKILL.md` を読んで従う。通常のUI制作・レビューや、Impeccableについての質問では起動しない。
 
